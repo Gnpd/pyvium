@@ -99,7 +99,7 @@ class MethodModeFunctions():
             the previous read on a live instance rather than one of its own.
             Nothing in the result code gives that away.
             get_active_iviumsoft_instances() does not report those slots, so
-            scoping to an instance it does return avoids the trap.'''
+            scoping to an instance it does return avoids this case.'''
         PyviumVerifiers.verify_driver_is_open()
         PyviumVerifiers.verify_iviumsoft_is_running()
 
@@ -173,17 +173,15 @@ class MethodModeFunctions():
 
             Both indices are 1-based: the first point of the first scan is (1, 1).
 
-            scan_index below 1 is rejected before the call reaches the DLL, because those
-            values are not merely invalid, they are destructive: scan_index 0 reports
-            success and then terminates the IviumSoft process, and scan_index -1 never
-            returns while IviumSoft allocates memory without bound.'''
+            scan_index below 1 is outside the range the DLL supports and is rejected
+            before the call reaches it (see Core.IV_getdatafromline for details).'''
         PyviumVerifiers.verify_driver_is_open()
         PyviumVerifiers.verify_iviumsoft_is_running()
 
         if scan_index < 1:
             raise ValueError(
-                "scan_index is 1-based; the first scan is 1. Values below 1 crash or "
-                f"hang IviumSoft and are refused here (got {scan_index})"
+                "scan_index is 1-based; the first scan is 1. Values below 1 are not "
+                f"supported (got {scan_index})"
             )
         if data_point_index < 1:
             raise ValueError(

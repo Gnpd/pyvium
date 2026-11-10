@@ -134,11 +134,10 @@ class MethodModeFunctions(CoreBase):
         '''Same as get_data_point, but with the additional scan_index parameter.
             This function will allow reading data from non-selected (previous) scans.
 
-            WARNING: do not pass scan_index below 1. Both indices are 1-based, and on
-            IviumSoft 4.1247 a scan_index of 0 returns result code 0 and then terminates
-            the IviumSoft process, while a scan_index of -1 never returns and leaves
-            IviumSoft allocating memory without bound. Use Pyvium.get_data_point_from_scan,
-            which refuses those values before the call reaches the DLL.
+            Both indices are 1-based; pass scan_index 1 or higher. Values below 1 are
+            outside the supported range: on IviumSoft 4.1247 a scan_index of 0 closes
+            IviumSoft and a scan_index of -1 does not return.
+            Pyvium.get_data_point_from_scan checks the range before calling the DLL.
 
             As with IV_getdata, an out-of-range index returns result code 65535 (0xFFFF)
             and leaves the output buffers untouched.'''

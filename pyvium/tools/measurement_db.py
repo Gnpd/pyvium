@@ -97,9 +97,9 @@ class MeasurementReader:
                 for point in reader.read_points():
                     ...
 
-        Validates the file's DatabaseVersion on open and raises
-        UnsupportedDatabaseVersionError for versions it has not been verified
-        against.'''
+        Validates the file's DatabaseVersion on open: a version newer than the
+        verified set is read with a UserWarning, an older one raises
+        UnsupportedDatabaseVersionError (see verify_database_version).'''
 
     def __init__(self, db_path: str):
         self._db_path = db_path

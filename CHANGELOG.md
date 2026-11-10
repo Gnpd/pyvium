@@ -76,18 +76,16 @@ Behaviour changes for anyone upgrading from 0.2.x:
 
 - **The direct-mode trace getters return their samples.** `get_current_trace`,
   `get_current_we2_trace` and `get_potential_trace` return the list of samples instead of a raw
-  `(result_code, values)` tuple. The DLL crash that made these calls unusable is fixed in
-  4.1242.
+  `(result_code, values)` tuple. These calls are supported from IviumSoft 4.1242 onwards.
 
 - **The data point getters raise instead of returning a stale reading.** `get_data_point` and
-  `get_data_point_from_scan` discarded the DLL result code and returned their output buffers
-  whatever it said; the DLL leaves those buffers untouched on a failed read, so an index past
-  the end returned the previous point verbatim and a polling loop duplicated points instead of
-  failing. Both now raise `IndexError` past the end and `ValueError` below index 1. Both
-  indices are 1-based, which was undocumented, and `get_data_point_from_scan` refuses a
-  `scan_index` below 1 before the call reaches the DLL: on 4.1247 a `0` reports success and
-  then terminates the IviumSoft process, and a `-1` never returns while IviumSoft allocates
-  memory without bound. `get_available_data_points_number` checks its result code too.
+  `get_data_point_from_scan` ignored the DLL result code and returned their output buffers
+  regardless. The DLL leaves those buffers unchanged when a read fails, so an index past the
+  end returned the previous point again and a polling loop duplicated points instead of
+  failing. Both now check the result code and raise `IndexError` past the end and `ValueError`
+  below index 1. Both indices are 1-based, which PYVIUM had not documented, and
+  `get_data_point_from_scan` only passes a `scan_index` of 1 or more to the DLL, the range it
+  supports. `get_available_data_points_number` checks its result code too.
 
 - **A result code or device status outside the documented set is no longer reported as
   success.** An unrecognised DLL result code now raises `UnexpectedResultCodeError`, and an

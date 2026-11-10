@@ -23,7 +23,7 @@ pages.
    At most **32** instances run at once. Each instance is connected to **one**
    instrument/channel at a time (the "connected device").
 
-## The trap: "device" usually means "instance"
+## Instance selection: `IV_selectdevice` selects an instance
 
 The DLL reference states it directly:
 
@@ -34,12 +34,12 @@ The DLL reference states it directly:
 
 So in the raw DLL, the entire `device` vocabulary of `IV_selectdevice` is about
 selecting an IviumSoft **instance**, not hardware. PYVIUM's high-level layer
-names this correctly: `select_iviumsoft_instance`, `get_active_iviumsoft_instances`,
+spells that out in its names: `select_iviumsoft_instance`, `get_active_iviumsoft_instances`,
 `on_instance`, `Pyvium.instance(n)` / `PyviumInstance`, and the parameter
 `iviumsoft_instance_number`.
 
 The DLL functions that genuinely act on the **hardware connected to the
-selected instance** keep the `device` word, and there it is correct:
+selected instance** keep the `device` word, matching the DLL:
 `connect_device`, `disconnect_device`, `get_device_status`,
 `get_device_serial_number`. Read these as "the instrument connected inside the
 currently selected instance".
@@ -131,8 +131,9 @@ friendly label as a separate field.
   ("Multichannel-control tab", "WE32 channel", "multiplexer channel").
 - Instance numbering follows launch order (DLL reference: opening instances in
   sequence makes `IV_selectdevice=1` the first, `=2` the second, ...), which is
-  what `IviumsoftInstanceManager.launch` relies on. Stability of the numbering
-  after an instance closes is not yet confirmed.
+  what `IviumsoftInstanceManager.launch` relies on. The numbering is stable
+  after an instance closes (verified against real IviumSoft hardware): closing
+  one leaves a gap rather than renumbering the remaining instances.
 - `IV_SelectChannel`'s integer argument is the **number of tabs to open**, not a
   bounds-checked channel index, and the DLL does **not** validate it against the
   32-channel maximum: hardware-confirmed, `IV_SelectChannel(999)` makes IviumSoft

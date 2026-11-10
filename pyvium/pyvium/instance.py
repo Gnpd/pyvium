@@ -6,8 +6,8 @@ class PyviumInstance:
     '''Handle bound to one IviumSoft instance.
 
         An "instance" is one running IviumSoft window/process, selected through
-        IV_selectdevice. Despite that DLL name, it selects an IviumSoft instance,
-        not a hardware device (see docs/terminology.md); the device methods on
+        IV_selectdevice, which (as the DLL reference explains) selects an IviumSoft
+        instance rather than a hardware device (see docs/terminology.md); the device methods on
         this handle act on whatever instrument is connected inside the instance.
 
         Exposes the full Pyvium API; every method call runs inside

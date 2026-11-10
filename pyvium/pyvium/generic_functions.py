@@ -37,10 +37,9 @@ def device_status_label(status_code: int) -> str:
 _NO_SERIAL_STATUS = (-1, 0, 3)
 
 # Multichannel control supports up to 32 channels/tabs (IviumSoft manual,
-# "Multichannel control"). IV_SelectChannel does NOT bounds-check its argument:
-# it treats the integer as the NUMBER OF TABS to open and always returns 0, so an
-# out-of-range value (e.g. 999) silently makes IviumSoft open that many tabs. The
-# high-level API guards against that with _verify_channel_number.
+# "Multichannel control"). IV_SelectChannel's argument is the number of tabs to
+# open and it always returns 0, so a value above 32 (e.g. 999) opens that many
+# tabs. The high-level API keeps it within 1..32 with _verify_channel_number.
 MAX_CHANNELS = 32
 
 
