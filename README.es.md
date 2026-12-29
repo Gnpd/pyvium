@@ -30,7 +30,7 @@ Descarga IviumSoft aquí:
 
 https://www.ivium.com/support/#Software%20update
 
-Esta versión de PYVIUM incluye la DLL de la versión **4.1247** de IviumSoft.
+Esta versión de PYVIUM incluye la DLL de la versión **4.1261** de IviumSoft. Consulta la [tabla de compatibilidad con IviumSoft](https://github.com/Gnpd/pyvium/blob/main/docs/iviumsoft_compatibility.md) para ver qué versión de IviumSoft incluye cada versión de PYVIUM.
 
 ---
 

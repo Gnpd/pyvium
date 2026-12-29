@@ -5,6 +5,31 @@ All notable changes to PYVIUM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [PEP 440](https://peps.python.org/pep-0440/) versioning.
 
+## [0.3.1rc1] - 2026-12-29
+
+First release candidate for 0.3.1. It refreshes the bundled driver to IviumSoft 4.1261 and
+changes nothing else. It is published so the new DLL can be checked on real hardware before
+0.3.1 is released. Install it explicitly (pip ignores pre-releases by default):
+
+```
+pip install pyvium==0.3.1rc1
+```
+
+### Added
+
+- **IviumSoft compatibility table** (`docs/iviumsoft_compatibility.md`), listing the IviumSoft
+  release, DLL build and driver API version bundled by every pyvium version since 0.1, linked
+  from the READMEs and `docs/method_list.md`.
+
+### Changed
+
+- **Bundled DLL updated to IviumSoft 4.1261.** Both binaries were replaced;
+  `IV_VersionDllFileStr()` reports `4.1261.10524`. The driver API version is unchanged
+  (`IV_VersionDll()` still returns 203), the 32-bit and 64-bit DLLs export the same 98
+  functions as 4.1247 and the C headers are unchanged, so no `Core` or `Pyvium` signature
+  changed. The minimum supported IviumSoft release stays 4.1242 (4.1247 for reconnecting to a
+  running measurement).
+
 ## [0.3.0] - 2026-08-30
 
 First stable release of the 0.3 line, developed across five release candidates between
@@ -147,4 +172,5 @@ closes it gracefully with the run continuing on the device where it used to rais
 instance raises `TimeoutError` instead of terminating it and leaking the number. The manager is
 new in 0.3.0, so this affects only code written against rc1 through rc5.
 
+[0.3.1rc1]: https://github.com/Gnpd/pyvium/releases/tag/v0.3.1rc1
 [0.3.0]: https://github.com/Gnpd/pyvium/releases/tag/v0.3.0
