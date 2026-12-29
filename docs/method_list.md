@@ -5,7 +5,8 @@
 :x: not working
 
 Bundled DLL: IviumSoft **4.1261** (`IV_VersionDllFileStr()` -> `4.1261.10524`, driver API
-`IV_VersionDll()` -> 203). Minimum supported IviumSoft release is 4.1242.
+`IV_VersionDll()` -> 203). Minimum supported IviumSoft release is 4.1242. See
+[IviumSoft compatibility](iviumsoft_compatibility.md) for the DLL bundled by every pyvium version.
 
 ### General
 

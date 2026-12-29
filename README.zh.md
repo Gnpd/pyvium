@@ -30,7 +30,7 @@ IviumSoft 下载地址：
 
 https://www.ivium.com/support/#Software%20update
 
-当前版本的 PYVIUM 包含 IviumSoft **4.1247** 版本的 DLL。
+当前版本的 PYVIUM 包含 IviumSoft **4.1261** 版本的 DLL。各 PYVIUM 版本所附带的 IviumSoft 版本见 [IviumSoft 兼容性表](https://github.com/Gnpd/pyvium/blob/main/docs/iviumsoft_compatibility.md)。
 
 ---
 

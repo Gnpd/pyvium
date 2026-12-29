@@ -15,6 +15,12 @@ changes nothing else. It is published so the new DLL can be checked on real hard
 pip install pyvium==0.3.1rc1
 ```
 
+### Added
+
+- **IviumSoft compatibility table** (`docs/iviumsoft_compatibility.md`), listing the IviumSoft
+  release, DLL build and driver API version bundled by every pyvium version since 0.1, linked
+  from the READMEs and `docs/method_list.md`.
+
 ### Changed
 
 - **Bundled DLL updated to IviumSoft 4.1261.** Both binaries were replaced;
